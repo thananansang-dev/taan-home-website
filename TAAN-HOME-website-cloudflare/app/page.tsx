@@ -1,3 +1,4 @@
+import TaanLogo from "./TaanLogo";
 import "./home-portfolio.css";
 import CatalogueMenu from "./CatalogueMenu";
 import CatalogueBook from "./CatalogueBook";
@@ -16,9 +17,7 @@ export default function Home() {
   return (
     <main className="portfolio-home">
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="TAAN HOME, back to top">
-          <img src="/images/portfolio/logo.png" alt="TAAN HOME" width="160" height="55" />
-        </a>
+        <a className="wordmark" href="#top" aria-label="TAAN HOME, back to top"><TaanLogo /></a>
         <nav aria-label="Main navigation">
           <a href="#catalogue">Collection</a>
           <CatalogueMenu />
@@ -155,7 +154,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <a className="wordmark footer-mark" href="#top"><img src="/images/portfolio/logo.png" alt="TAAN HOME" width="160" height="55" /></a>
+        <a className="wordmark footer-mark" href="#top"><TaanLogo /></a>
         <p>Timeless Art and Noble Co., Ltd.</p>
         <p>© {new Date().getFullYear()} TAAN HOME</p>
       </footer>

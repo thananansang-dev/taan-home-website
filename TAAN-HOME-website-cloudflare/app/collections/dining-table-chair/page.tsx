@@ -1,3 +1,4 @@
+import TaanLogo from "../../TaanLogo";
 import CatalogueMenu from "../../CatalogueMenu";
 import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
@@ -23,7 +24,7 @@ export default function DiningCollectionPage() {
   return (
     <main className="dining-collection-page">
       <header className="collection-page-header">
-        <a className="wordmark" href="/" aria-label="TAAN HOME, back to home">TAAN <span>HOME</span></a>
+        <a className="wordmark" href="/" aria-label="TAAN HOME, back to home"><TaanLogo /></a>
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
@@ -117,7 +118,7 @@ export default function DiningCollectionPage() {
       </section>
 
       <footer>
-        <a className="wordmark footer-mark" href="/">TAAN <span>HOME</span></a>
+        <a className="wordmark footer-mark" href="/"><TaanLogo /></a>
         <p>Modern furniture for considered living.</p>
         <p>© {new Date().getFullYear()} TAAN HOME</p>
       </footer>

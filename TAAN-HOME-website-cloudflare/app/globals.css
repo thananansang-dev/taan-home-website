@@ -1002,3 +1002,20 @@ body:has(.book-overlay) .site-utilities { display: none; }
   .site-utilities .line-add-friend { position: absolute; bottom: 0; right: 0; }
 }
 @media print { .site-utilities { display: none; } }
+
+/* Match the homepage mark on ivory headers and retain white on dark footers. */
+:is(.dining-collection-page, .standalone-catalogue) .wordmark {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+}
+:is(.dining-collection-page, .standalone-catalogue) .wordmark img {
+  width: 100%;
+  height: auto;
+}
+:is(.dining-collection-page, .standalone-catalogue) header .wordmark img {
+  filter: brightness(0) saturate(100%) invert(10%) sepia(45%) saturate(2246%) hue-rotate(352deg) brightness(91%) contrast(104%);
+}
+@media (max-width: 600px) {
+  :is(.dining-collection-page, .standalone-catalogue) .wordmark { width: 105px; }
+}

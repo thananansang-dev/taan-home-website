@@ -1,3 +1,4 @@
+import TaanLogo from "../../TaanLogo";
 import CatalogueMenu from "../../CatalogueMenu";
 import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ const Arrow = () => <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow
 export default function CollectionPage() {
   return <main className="dining-collection-page new-collection-page cabinet-console-collection-page">
     <header className="collection-page-header">
-      <a className="wordmark" href="/" aria-label="TAAN HOME, back to home">TAAN <span>HOME</span></a>
+      <a className="wordmark" href="/" aria-label="TAAN HOME, back to home"><TaanLogo /></a>
       <nav aria-label="Collection navigation"><a href="/">Home</a><a href="#collection">Collection</a><CatalogueMenu current="cabinet-console" /></nav>
       <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
     </header>
@@ -35,6 +36,6 @@ export default function CollectionPage() {
       <div className="dining-catalogue-actions"><CatalogueDownload apiUrl="/api/catalogue/cabinet-console" catalogueName="TAAN Cabinet & Console Catalogue" fileName="TAAN-cabinet-console-Catalogue.pdf" fileSizeBytes={24023791} fileSizeLabel="24.02 MB" pageCount={29} viewUrl="https://catalogue.taanhome.com/TAANcabinet%26console.pdf" /><a className="text-link dark-link" href={lineUrl} target="_blank" rel="noreferrer">Discuss your space <Arrow /></a></div>
     </section>
     <section className="new-collection-next"><p className="eyebrow">Continue exploring</p><a href="/collections/bed">Bed <Arrow /></a><a className="text-link dark-link" href="/#collection">View all collections</a></section>
-    <footer><a className="wordmark footer-mark" href="/">TAAN <span>HOME</span></a><p>Modern furniture for considered living.</p><p>© {new Date().getFullYear()} TAAN HOME</p></footer>
+    <footer><a className="wordmark footer-mark" href="/"><TaanLogo /></a><p>Modern furniture for considered living.</p><p>© {new Date().getFullYear()} TAAN HOME</p></footer>
   </main>;
 }

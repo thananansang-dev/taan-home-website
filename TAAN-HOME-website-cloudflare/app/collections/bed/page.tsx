@@ -1,3 +1,4 @@
+import TaanLogo from "../../TaanLogo";
 import CatalogueMenu from "../../CatalogueMenu";
 import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ const Arrow = () => <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow
 export default function CollectionPage() {
   return <main className="dining-collection-page new-collection-page bed-collection-page">
     <header className="collection-page-header">
-      <a className="wordmark" href="/" aria-label="TAAN HOME, back to home">TAAN <span>HOME</span></a>
+      <a className="wordmark" href="/" aria-label="TAAN HOME, back to home"><TaanLogo /></a>
       <nav aria-label="Collection navigation"><a href="/">Home</a><a href="#collection">Collection</a><CatalogueMenu current="bed" /></nav>
       <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
     </header>
@@ -35,6 +36,6 @@ export default function CollectionPage() {
       <div className="dining-catalogue-actions"><CatalogueDownload apiUrl="/api/catalogue/bed" catalogueName="TAAN Bed Catalogue" fileName="TAAN-bed-Catalogue.pdf" fileSizeBytes={30851550} fileSizeLabel="30.85 MB" pageCount={34} viewUrl="https://catalogue.taanhome.com/TAAN%20Bed.pdf" /><a className="text-link dark-link" href={lineUrl} target="_blank" rel="noreferrer">Discuss your space <Arrow /></a></div>
     </section>
     <section className="new-collection-next"><p className="eyebrow">Continue exploring</p><a href="/collections/cabinet-console">Cabinet & Console <Arrow /></a><a className="text-link dark-link" href="/#collection">View all collections</a></section>
-    <footer><a className="wordmark footer-mark" href="/">TAAN <span>HOME</span></a><p>Modern furniture for considered living.</p><p>© {new Date().getFullYear()} TAAN HOME</p></footer>
+    <footer><a className="wordmark footer-mark" href="/"><TaanLogo /></a><p>Modern furniture for considered living.</p><p>© {new Date().getFullYear()} TAAN HOME</p></footer>
   </main>;
 }
