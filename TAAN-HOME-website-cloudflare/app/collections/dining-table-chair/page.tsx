@@ -1,3 +1,4 @@
+import CatalogueMenu from "../../CatalogueMenu";
 import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
@@ -26,7 +27,7 @@ export default function DiningCollectionPage() {
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#dining-catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a>
+          <CatalogueMenu current="dining-table-chair" />
         </nav>
         <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
       </header>

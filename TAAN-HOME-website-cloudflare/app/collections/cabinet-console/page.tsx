@@ -1,3 +1,4 @@
+import CatalogueMenu from "../../CatalogueMenu";
 import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
@@ -14,7 +15,7 @@ export default function CollectionPage() {
   return <main className="dining-collection-page new-collection-page cabinet-console-collection-page">
     <header className="collection-page-header">
       <a className="wordmark" href="/" aria-label="TAAN HOME, back to home">TAAN <span>HOME</span></a>
-      <nav aria-label="Collection navigation"><a href="/">Home</a><a href="#collection">Collection</a><a href="#catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a></nav>
+      <nav aria-label="Collection navigation"><a href="/">Home</a><a href="#collection">Collection</a><CatalogueMenu current="cabinet-console" /></nav>
       <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
     </header>
     <CategoryHero

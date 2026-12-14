@@ -1,3 +1,4 @@
+import CatalogueMenu from "../../CatalogueMenu";
 import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
@@ -25,7 +26,7 @@ export default function CoffeeTableCollectionPage() {
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#coffee-catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a>
+          <CatalogueMenu current="coffee-table" />
         </nav>
         <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
       </header>
