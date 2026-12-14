@@ -19,8 +19,8 @@ export default function Home() {
           <img src="/images/portfolio/logo.png" alt="TAAN HOME" width="160" height="55" />
         </a>
         <nav aria-label="Main navigation">
-          <a href="#collection">Collection</a>
-          <a href="#catalogue">Catalogue</a>
+          <a href="#catalogue">Collection</a>
+          <a href="#collection">Catalogue</a>
           <a href="#approach">Our approach</a>
           <a href="#showroom">Showroom</a>
         </nav>
