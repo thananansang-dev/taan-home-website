@@ -973,7 +973,30 @@ footer p:last-child { justify-self: end; }
   pointer-events: auto;
   filter: drop-shadow(0 3px 7px #26160029);
 }
-.line-add-friend img { height: 36px; width: auto; border: 0; }
+.line-add-friend {
+  position: relative;
+  isolation: isolate;
+  --line-tint: #566344;
+}
+.line-add-friend:hover, .line-add-friend:focus-visible { --line-tint: #414e34; }
+.line-add-friend img {
+  height: 36px;
+  width: auto;
+  border: 0;
+  border-radius: 3px;
+  filter: grayscale(1) brightness(.7) contrast(5);
+}
+.line-add-friend::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  height: 36px;
+  background: var(--line-tint);
+  border-radius: 3px;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
 body:has(.book-overlay) .site-utilities { display: none; }
 @media (min-width: 1120px) {
   .site-utilities .line-add-friend { position: absolute; bottom: 0; right: 0; }
