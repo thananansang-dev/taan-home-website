@@ -53,7 +53,21 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
-        <MetaPixel />
+        <div className="site-utilities">
+          <a
+            className="line-add-friend"
+            href="https://lin.ee/VHcDbbh"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-meta-event="Contact"
+            data-meta-content="Add LINE friend"
+            data-meta-category="LINE enquiry"
+          >
+            <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png"
+              alt="เพิ่มเพื่อน" height={36} referrerPolicy="no-referrer" />
+          </a>
+          <MetaPixel />
+        </div>
         <script src="/analytics.js" defer></script>
         <script
         type="module"

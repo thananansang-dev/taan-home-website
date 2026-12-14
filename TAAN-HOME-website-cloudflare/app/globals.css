@@ -947,3 +947,35 @@ footer p:last-child { justify-self: end; }
   }
   .collection-page-header .catalogue-options { max-height: min(65dvh, calc(100dvh - 135px)); }
 }
+
+/* Keep the LINE shortcut clear of the cookie choices and fullscreen viewer. */
+.site-utilities {
+  position: fixed;
+  inset: auto 0 max(16px, env(safe-area-inset-bottom)) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 90;
+}
+.site-utilities .cookie-consent {
+  position: static;
+  transform: none;
+  pointer-events: auto;
+}
+.line-add-friend {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  margin-right: max(18px, env(safe-area-inset-right));
+  min-height: 44px;
+  pointer-events: auto;
+  filter: drop-shadow(0 3px 7px #26160029);
+}
+.line-add-friend img { height: 36px; width: auto; border: 0; }
+body:has(.book-overlay) .site-utilities { display: none; }
+@media (min-width: 1120px) {
+  .site-utilities .line-add-friend { position: absolute; bottom: 0; right: 0; }
+}
+@media print { .site-utilities { display: none; } }
