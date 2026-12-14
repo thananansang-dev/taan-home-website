@@ -1,4 +1,5 @@
 import "./home-portfolio.css";
+import CatalogueMenu from "./CatalogueMenu";
 import CatalogueBook from "./CatalogueBook";
 
 const lineUrl = "https://lin.ee/t03g62O";
@@ -20,7 +21,7 @@ export default function Home() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#catalogue">Collection</a>
-          <a href="#collection">Catalogue</a>
+          <CatalogueMenu />
           <a href="#approach">Our approach</a>
           <a href="#showroom">Showroom</a>
         </nav>
