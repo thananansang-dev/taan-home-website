@@ -62,6 +62,8 @@
   background: linear-gradient(transparent, #170e087a);
   color: white;
 }
+.dining-collection-page .book-overlay { z-index: 130; padding-top: 48px; }
+.dining-collection-page .book-overlay .book-shell { padding-top: 0; }
 .dining-collection-page .book-overlay .close-book { z-index: 1; min-height: 44px; top: 4px; right: 18px; }
 .dining-collection-page .book-overlay .book-controls button { min-height: 44px; }
 .dining-collection-page .book-overlay .book-controls { padding-top: 8px; }
