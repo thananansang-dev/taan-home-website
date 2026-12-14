@@ -1,3 +1,4 @@
+import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
@@ -24,21 +25,21 @@ export default function SofaCollectionPage() {
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#sofa-catalogue">Catalogue</a>
+          <a href="#sofa-catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a>
         </nav>
         <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
       </header>
 
-      <section className="dining-hero sofa-hero">
-        <img src="/images/kyr-showroom-20261112.jpg" alt="Kyr Sofa photographed at the TAAN HOME showroom" />
-        <div className="dining-hero-shade" />
-        <div className="dining-hero-copy">
-          <p className="eyebrow light">TAAN HOME · Sofa Collection</p>
-          <h1>Comfort,<br />composed.</h1>
-          <p>A refined edit of generous silhouettes and modular forms—made for slow mornings, long evenings and the way contemporary homes are lived in.</p>
-          <a className="text-link light-link" href="#collection">Explore the collection <Arrow /></a>
-        </div>
-      </section>
+      <CategoryHero
+        title="Sofa"
+        caption="Kyr Sofa"
+        src="/images/kyr-showroom-20261112.jpg" alt="Kyr Sofa photographed at the TAAN HOME showroom"
+        catalogueId="sofa-catalogue"
+        pageCount={53}
+        apiUrl="/api/catalogue/sofa?v=20261111"
+        fileName="TAAN-Sofa-Catalogue.pdf"
+        fileSizeLabel="72.77 MB"
+      />
 
       <section className="dining-manifesto" id="collection">
         <p className="eyebrow">Living with TAAN</p>

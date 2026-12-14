@@ -1,3 +1,4 @@
+import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
@@ -13,13 +14,19 @@ export default function CollectionPage() {
   return <main className="dining-collection-page new-collection-page cabinet-console-collection-page">
     <header className="collection-page-header">
       <a className="wordmark" href="/" aria-label="TAAN HOME, back to home">TAAN <span>HOME</span></a>
-      <nav aria-label="Collection navigation"><a href="/">Home</a><a href="#collection">Collection</a><a href="#catalogue">Catalogue</a></nav>
+      <nav aria-label="Collection navigation"><a href="/">Home</a><a href="#collection">Collection</a><a href="#catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a></nav>
       <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
     </header>
-    <section className="new-collection-hero">
-      <div className="new-collection-intro"><p className="eyebrow">TAAN HOME · Cabinet & Console</p><h1>A place for everything.</h1><p>Thoughtful storage meets sculptural presence. Discover cabinets and consoles that bring balance and character to everyday spaces.</p><a className="button button-dark" href="#catalogue">Explore catalogue <Arrow /></a><span className="new-collection-index">29 pages · The Cabinet & Console Collection</span></div>
-      <div className="new-collection-photo"><img src="/images/collection-cabinet.webp" alt="TAAN HOME BRG1901-20 cabinet & console in a contemporary interior" /><span>Cabinet & Console / TAAN HOME</span></div>
-    </section>
+    <CategoryHero
+        title="Cabinet &amp; Console"
+        caption="BRG1901-20"
+        src="/images/collection-cabinet.webp" alt="TAAN HOME BRG1901-20 cabinet & console in a contemporary interior"
+        catalogueId="catalogue"
+        pageCount={29}
+        apiUrl="/api/catalogue/cabinet-console"
+        fileName="TAAN-cabinet-console-Catalogue.pdf"
+        fileSizeLabel="24.02 MB"
+      />
     <section className="dining-manifesto" id="collection"><p className="eyebrow">Considered details</p><div><h2>Designed for<br />everyday living.</h2><p>Clean lines and a composed silhouette create a considered focal point for living spaces and welcoming entrances. Browse the complete collection below, or speak with our team about dimensions, materials and available finishes.</p></div></section>
     <section className="dining-catalogue new-collection-catalogue" id="catalogue">
       <div className="dining-catalogue-heading"><div><p className="eyebrow">TAAN Cabinet & Console Collection</p><h2>Find your<br />next favourite.</h2></div><p>Explore all 29 pages of the Cabinet & Console catalogue. Turn the pages online, view the original PDF or download a copy for your project.</p></div>

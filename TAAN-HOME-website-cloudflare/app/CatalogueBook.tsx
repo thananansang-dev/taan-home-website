@@ -18,6 +18,33 @@ export default function CatalogueBook({
   const [spread, setSpread] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const touchStart = useRef<number | null>(null);
+  const viewer = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const section = viewer.current?.closest("section");
+    if (!section?.id) return;
+    const triggers = document.querySelectorAll<HTMLAnchorElement>(
+      `a[data-open-catalogue][href="#${section.id}"]`
+    );
+    function open(event: MouseEvent) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setExpanded(true);
+    }
+    triggers.forEach(link => link.addEventListener("click", open));
+    return () => triggers.forEach(link => link.removeEventListener("click", open));
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const previousFocus = document.activeElement;
+    closeButton.current?.focus({ preventScroll: true });
+    return () => {
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+    };
+  }, [expanded]);
+
   const maxSpread = Math.ceil((pageCount - 1) / 2);
   const leftPage = spread === 0 ? null : spread * 2;
   const rightPage = spread === 0 ? 1 : spread * 2 + 1;
@@ -125,7 +152,7 @@ export default function CatalogueBook({
 
   return (
     <>
-      <div className="catalogue-viewer">
+      <div ref={viewer} className="catalogue-viewer">
         <div className="viewer-topline">
           <p>{pdfUrl ? "Live PDF · scroll pages in real time" : "Click the catalogue for full screen · use arrows or swipe to turn pages"}</p>
           <button type="button" className="expand-book" onClick={() => setExpanded(true)} data-meta-event="ViewContent" data-meta-content={`${catalogueName} full screen`} data-meta-category="Catalogue">
@@ -137,7 +164,7 @@ export default function CatalogueBook({
 
       {expanded && (
         <div className="book-overlay" role="dialog" aria-modal="true" aria-label={`${catalogueName} full screen viewer`}>
-          <button type="button" className="close-book" onClick={() => setExpanded(false)} aria-label="Close full screen catalogue">
+          <button ref={closeButton} type="button" className="close-book" onClick={() => setExpanded(false)} aria-label="Close full screen catalogue">
             Close ×
           </button>
           {pdfUrl ? renderLivePdf(true) : renderBook(false)}

@@ -1,3 +1,4 @@
+import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
@@ -24,21 +25,21 @@ export default function CoffeeTableCollectionPage() {
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#coffee-catalogue">Catalogue</a>
+          <a href="#coffee-catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a>
         </nav>
         <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
       </header>
 
-      <section className="dining-hero coffee-hero">
-        <img src="/images/coffee-verve.webp" alt="Verve Coffee Table with white stone top and a flowing dark inlay" />
-        <div className="dining-hero-shade" />
-        <div className="dining-hero-copy">
-          <p className="eyebrow light">TAAN HOME · Coffee Table Collection</p>
-          <h1>Form at<br />the centre.</h1>
-          <p>Sculptural surfaces and grounded proportions bring quiet character to the heart of the living room.</p>
-          <a className="text-link light-link" href="#collection">Discover Verve <Arrow /></a>
-        </div>
-      </section>
+      <CategoryHero
+        title="Coffee Table"
+        caption="Verve Coffee Table"
+        src="/images/coffee-verve.webp" alt="Verve Coffee Table with white stone top and a flowing dark inlay"
+        catalogueId="coffee-catalogue"
+        pageCount={34}
+        apiUrl="/api/catalogue/coffee-table?v=20261025-1653"
+        fileName="TAAN-Coffee-Table-Catalogue.pdf"
+        fileSizeLabel="32.39 MB"
+      />
 
       <section className="dining-manifesto" id="collection">
         <p className="eyebrow">The centre of living</p>

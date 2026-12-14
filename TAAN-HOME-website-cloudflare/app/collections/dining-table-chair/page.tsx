@@ -1,3 +1,4 @@
+import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
@@ -25,21 +26,21 @@ export default function DiningCollectionPage() {
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#dining-catalogue">Catalogue</a>
+          <a href="#dining-catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a>
         </nav>
         <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
       </header>
 
-      <section className="dining-hero">
-        <img src="/images/dining-duo-table.webp" alt="Duo dining table in a refined double-volume interior" />
-        <div className="dining-hero-shade" />
-        <div className="dining-hero-copy">
-          <p className="eyebrow light">Dining Table &amp; Chair</p>
-          <h1>The art of<br />gathering.</h1>
-          <p>A considered collection where sculptural silhouettes, quiet comfort and refined materiality come together around the table.</p>
-          <a className="text-link light-link" href="#collection">Explore the collection <Arrow /></a>
-        </div>
-      </section>
+      <CategoryHero
+        title="Dining Table &amp; Chairs"
+        caption="Duo Dining Table"
+        src="/images/dining-duo-table.webp" alt="Duo dining table in a refined double-volume interior"
+        catalogueId="dining-catalogue"
+        pageCount={37}
+        apiUrl="/api/catalogue/dining-table-chair?v=20261111"
+        fileName="TAAN-Dining-Table-and-Chair.pdf"
+        fileSizeLabel="53.73 MB"
+      />
 
       <section className="dining-manifesto" id="collection">
         <p className="eyebrow">TAAN HOME · Dining Collection</p>

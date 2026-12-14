@@ -1,3 +1,4 @@
+import CategoryHero from "../../CategoryHero";
 import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
@@ -24,21 +25,21 @@ export default function LoungeChairCollectionPage() {
         <nav aria-label="Collection navigation">
           <a href="/">Home</a>
           <a href="#collection">Collection</a>
-          <a href="#lounge-catalogue">Catalogue</a>
+          <a href="#lounge-catalogue" data-open-catalogue aria-haspopup="dialog">Catalogue</a>
         </nav>
         <a className="header-cta" href={lineUrl} target="_blank" rel="noreferrer">Enquire via LINE <Arrow /></a>
       </header>
 
-      <section className="dining-hero lounge-hero">
-        <img src="/images/lounge-teddy.webp" alt="Teddy Lounge Chair in softly textured grey upholstery" />
-        <div className="dining-hero-shade" />
-        <div className="dining-hero-copy">
-          <p className="eyebrow light">TAAN HOME · Arm Chair Collection</p>
-          <h1>A quieter<br />place to sit.</h1>
-          <p>Expressive silhouettes and enveloping comfort create a personal retreat within the room.</p>
-          <a className="text-link light-link" href="#collection">Discover Teddy <Arrow /></a>
-        </div>
-      </section>
+      <CategoryHero
+        title="Arm Chair"
+        caption="Teddy Lounge Chair"
+        src="/images/lounge-teddy.webp" alt="Teddy Lounge Chair in softly textured grey upholstery"
+        catalogueId="lounge-catalogue"
+        pageCount={17}
+        apiUrl="/api/catalogue/lounge-chair?v=20261029-2205"
+        fileName="TAAN-Armchair-Catalogue.pdf"
+        fileSizeLabel="15.70 MB"
+      />
 
       <section className="dining-manifesto" id="collection">
         <p className="eyebrow">A chair of your own</p>

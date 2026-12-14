@@ -1,0 +1,97 @@
+.dining-collection-page .collection-page-header {
+  position: relative;
+  background: #f8f5ef;
+  color: #361d10;
+  border-bottom: 1px solid #4224101a;
+}
+.dining-collection-page .collection-page-header .header-cta { border-color: #42241055; }
+.category-intro {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  background: #f8f5ef;
+  color: #361d10;
+}
+.category-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 3vw 60px 6vw;
+  min-height: clamp(480px, 74svh, 800px);
+}
+.category-label, .category-intro figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 11px/1.5 Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.category-label { color: #775d48; }
+.category-label span { width: 32px; height: 1px; background: #b29c88; }
+.category-copy h1 {
+  font: normal clamp(56px, 6.2vw, 120px)/1.02 Georgia, serif;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  margin: 24px 0 42px;
+}
+.category-copy a { display: inline-flex; align-items: center; justify-content: center; }
+.category-copy svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round; }
+.category-read {
+  background: #391e10;
+  color: #fffaf3;
+  min-height: 56px;
+  padding: 0 30px;
+  gap: 14px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+.category-read:hover { background: #634430; }
+.category-save { min-height: 48px; margin-top: 8px; gap: 8px; font-size: 14px; }
+.category-save svg { width: 17px; }
+.category-save span { color: #756153; font-size: 12px; }
+.category-save:hover { text-decoration: underline; text-underline-offset: 4px; }
+.category-intro figure { position: relative; margin: 0; }
+.category-intro figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.category-intro figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 64px 32px 25px;
+  background: linear-gradient(transparent, #170e087a);
+  color: white;
+}
+.dining-collection-page .book-overlay .close-book { z-index: 1; min-height: 44px; top: 4px; right: 18px; }
+.dining-collection-page .book-overlay .book-controls button { min-height: 44px; }
+.dining-collection-page .book-overlay .book-controls { padding-top: 8px; }
+.dining-collection-page .book-overlay .book-spread { width: min(96vw, calc((100dvh - 122px) * 2.828)); }
+.dining-collection-page .book-overlay .book-spread:has(.blank-page) {
+  grid-template-columns: 1fr;
+  width: min(94vw, calc((100dvh - 122px) * 1.414));
+}
+.dining-collection-page .book-overlay .blank-page,
+.dining-collection-page .book-overlay .book-spread:has(.blank-page)::after { display: none; }
+@media (max-width: 800px) {
+  .category-intro { grid-template-columns: 1fr; }
+  .category-copy { padding: 32px 6vw 20px; min-height: auto; align-items: center; text-align: center; }
+  .category-copy h1 { font-size: clamp(40px, 11.7vw, 68px); margin: 14px 0 24px; }
+  .category-label { font-size: 10px; }
+  .category-read { width: min(100%, 350px); min-height: 52px; }
+  .category-save { margin-top: 3px; }
+  .category-intro figure { aspect-ratio: 1.16; max-height: 60svh; width: 100%; }
+  .category-intro figcaption { padding: 48px 22px 20px; font-size: 10px; }
+  .dining-collection-page .collection-page-header { padding: 21px 5vw; }
+  .dining-collection-page .collection-page-header .wordmark { font-size: clamp(14px, 4vw, 19px); }
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  .dining-collection-page .book-overlay .book-spread:not(:has(.blank-page)) {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    width: min(96vw, calc((100dvh - 126px) * .707));
+    max-height: none;
+  }
+  .dining-collection-page .book-overlay .book-spread::after { display: none; }
+  .dining-collection-page .book-overlay .book-controls { padding-inline: 8px; }
+  .dining-collection-page .book-overlay .book-controls button { font-size: 10px; gap: 5px; }
+}
