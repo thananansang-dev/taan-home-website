@@ -63,8 +63,8 @@ export default function RootLayout({
             data-meta-content="Add LINE friend"
             data-meta-category="LINE enquiry"
           >
-            <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png"
-              alt="เพิ่มเพื่อน" height={36} referrerPolicy="no-referrer" />
+            <img src="https://scdn.line-apps.com/n/line_add_friends/btn/en.png"
+              alt="Add friend on LINE" height={36} referrerPolicy="no-referrer" />
           </a>
           <MetaPixel />
         </div>
