@@ -49,10 +49,6 @@
   transition: background .2s;
 }
 .category-read:hover { background: #634430; }
-.category-save { min-height: 48px; margin-top: 8px; gap: 8px; font-size: 14px; }
-.category-save svg { width: 17px; }
-.category-save span { color: #756153; font-size: 12px; }
-.category-save:hover { text-decoration: underline; text-underline-offset: 4px; }
 .category-intro figure { position: relative; margin: 0; }
 .category-intro figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .category-intro figcaption {
@@ -80,7 +76,6 @@
   .category-copy h1 { font-size: clamp(40px, 11.7vw, 68px); margin: 14px 0 24px; }
   .category-label { font-size: 10px; }
   .category-read { width: min(100%, 350px); min-height: 52px; }
-  .category-save { margin-top: 3px; }
   .category-intro figure { aspect-ratio: 1.16; max-height: 60svh; width: 100%; }
   .category-intro figcaption { padding: 48px 22px 20px; font-size: 10px; }
   .dining-collection-page .collection-page-header { padding: 21px 5vw; }

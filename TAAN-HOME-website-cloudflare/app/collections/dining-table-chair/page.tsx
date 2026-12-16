@@ -6,7 +6,7 @@ import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
 
 const lineUrl = "https://lin.ee/t03g62O";
-const diningCatalogueUrl = "https://catalogue.taanhome.com/TAANdiningtable%26chairs2026.pdf?v=20261111";
+const catalogueUrl = "https://catalogue.taanhome.com/TAANdiningtable%26chairs2026.pdf?v=20261111";
 
 export const metadata: Metadata = {
   title: "Dining Table & Chair Collection | TAAN HOME",
@@ -37,11 +37,8 @@ export default function DiningCollectionPage() {
         title="Dining Table &amp; Chairs"
         caption="Duo Dining Table"
         src="/images/dining-duo-table.webp" alt="Duo dining table in a refined double-volume interior"
-        catalogueId="dining-catalogue"
+        pdfUrl={catalogueUrl}
         pageCount={37}
-        apiUrl="/api/catalogue/dining-table-chair?v=20261111"
-        fileName="TAAN-Dining-Table-and-Chair.pdf"
-        fileSizeLabel="53.73 MB"
       />
 
       <section className="dining-manifesto" id="collection">
@@ -111,7 +108,7 @@ export default function DiningCollectionPage() {
             fileSizeBytes={53728908}
             fileSizeLabel="53.73 MB"
             pageCount={37}
-            viewUrl={diningCatalogueUrl}
+            viewUrl={catalogueUrl}
           />
           <a className="button button-dark" href={lineUrl} target="_blank" rel="noreferrer">Contact TAAN HOME <Arrow /></a>
         </div>

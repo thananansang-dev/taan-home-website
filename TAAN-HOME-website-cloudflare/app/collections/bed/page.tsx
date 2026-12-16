@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
 const lineUrl = "https://lin.ee/t03g62O";
+const catalogueUrl = "https://catalogue.taanhome.com/TAAN%20Bed.pdf";
 export const metadata: Metadata = {
   title: "Bed Collection | TAAN HOME",
   description: "A softer rhythm for your bedroom. Explore considered silhouettes and inviting textures for a space that feels entirely your own.",
@@ -23,17 +24,14 @@ export default function CollectionPage() {
         title="Bed"
         caption="A2306 Bed"
         src="/images/collection-bed.webp" alt="TAAN HOME A2306 bed in a contemporary interior"
-        catalogueId="catalogue"
+        pdfUrl={catalogueUrl}
         pageCount={34}
-        apiUrl="/api/catalogue/bed"
-        fileName="TAAN-bed-Catalogue.pdf"
-        fileSizeLabel="30.85 MB"
       />
     <section className="dining-manifesto" id="collection"><p className="eyebrow">Considered details</p><div><h2>Designed for<br />everyday living.</h2><p>A quietly sculpted bed with a pleated headboard, generous proportions and a light, elevated profile. Browse the complete collection below, or speak with our team about dimensions, materials and available finishes.</p></div></section>
     <section className="dining-catalogue new-collection-catalogue" id="catalogue">
       <div className="dining-catalogue-heading"><div><p className="eyebrow">TAAN Bed Collection</p><h2>Find your<br />next favourite.</h2></div><p>Explore all 34 pages of the Bed catalogue. Turn the pages online, view the original PDF or download a copy for your project.</p></div>
       <CatalogueBook catalogueName="TAAN Bed Collection" pageCount={34} pageDirectory="/catalogue/bed/2026-11-10/pages" />
-      <div className="dining-catalogue-actions"><CatalogueDownload apiUrl="/api/catalogue/bed" catalogueName="TAAN Bed Catalogue" fileName="TAAN-bed-Catalogue.pdf" fileSizeBytes={30851550} fileSizeLabel="30.85 MB" pageCount={34} viewUrl="https://catalogue.taanhome.com/TAAN%20Bed.pdf" /><a className="text-link dark-link" href={lineUrl} target="_blank" rel="noreferrer">Discuss your space <Arrow /></a></div>
+      <div className="dining-catalogue-actions"><CatalogueDownload apiUrl="/api/catalogue/bed" catalogueName="TAAN Bed Catalogue" fileName="TAAN-bed-Catalogue.pdf" fileSizeBytes={30851550} fileSizeLabel="30.85 MB" pageCount={34} viewUrl={catalogueUrl} /><a className="text-link dark-link" href={lineUrl} target="_blank" rel="noreferrer">Discuss your space <Arrow /></a></div>
     </section>
     <section className="new-collection-next"><p className="eyebrow">Continue exploring</p><a href="/collections/cabinet-console">Cabinet & Console <Arrow /></a><a className="text-link dark-link" href="/#collection">View all collections</a></section>
     <footer><a className="wordmark footer-mark" href="/"><TaanLogo /></a><p>Modern furniture for considered living.</p><p>© {new Date().getFullYear()} TAAN HOME</p></footer>

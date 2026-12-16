@@ -6,6 +6,7 @@ import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
 
 const lineUrl = "https://lin.ee/t03g62O";
+const catalogueUrl = "https://catalogue.taanhome.com/TAANcoffeetable.pdf?v=20261025-1653";
 
 export const metadata: Metadata = {
   title: "Coffee Table Collection | TAAN HOME",
@@ -36,11 +37,8 @@ export default function CoffeeTableCollectionPage() {
         title="Coffee Table"
         caption="Verve Coffee Table"
         src="/images/coffee-verve.webp" alt="Verve Coffee Table with white stone top and a flowing dark inlay"
-        catalogueId="coffee-catalogue"
+        pdfUrl={catalogueUrl}
         pageCount={34}
-        apiUrl="/api/catalogue/coffee-table?v=20261025-1653"
-        fileName="TAAN-Coffee-Table-Catalogue.pdf"
-        fileSizeLabel="32.39 MB"
       />
 
       <section className="dining-manifesto" id="collection">
@@ -93,7 +91,7 @@ export default function CoffeeTableCollectionPage() {
             fileSizeBytes={32388767}
             fileSizeLabel="32.39 MB"
             pageCount={34}
-            viewUrl="https://catalogue.taanhome.com/TAANcoffeetable.pdf?v=20261025-1653"
+            viewUrl={catalogueUrl}
           />
           <a className="button button-dark" href={lineUrl} target="_blank" rel="noreferrer">Contact TAAN HOME <Arrow /></a>
         </div>

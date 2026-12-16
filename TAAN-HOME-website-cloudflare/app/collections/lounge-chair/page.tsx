@@ -6,6 +6,7 @@ import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
 
 const lineUrl = "https://lin.ee/t03g62O";
+const catalogueUrl = "https://catalogue.taanhome.com/TAANarmchair.pdf?v=20261029-2205";
 
 export const metadata: Metadata = {
   title: "Arm Chair Collection | TAAN HOME",
@@ -36,11 +37,8 @@ export default function LoungeChairCollectionPage() {
         title="Arm Chair"
         caption="Teddy Lounge Chair"
         src="/images/lounge-teddy.webp" alt="Teddy Lounge Chair in softly textured grey upholstery"
-        catalogueId="lounge-catalogue"
+        pdfUrl={catalogueUrl}
         pageCount={17}
-        apiUrl="/api/catalogue/lounge-chair?v=20261029-2205"
-        fileName="TAAN-Armchair-Catalogue.pdf"
-        fileSizeLabel="15.70 MB"
       />
 
       <section className="dining-manifesto" id="collection">
@@ -93,7 +91,7 @@ export default function LoungeChairCollectionPage() {
             fileSizeBytes={15697503}
             fileSizeLabel="15.70 MB"
             pageCount={17}
-            viewUrl="https://catalogue.taanhome.com/TAANarmchair.pdf?v=20261029-2205"
+            viewUrl={catalogueUrl}
           />
           <a className="button button-dark" href={lineUrl} target="_blank" rel="noreferrer">Contact TAAN HOME <Arrow /></a>
         </div>

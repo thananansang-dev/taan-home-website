@@ -6,6 +6,7 @@ import CatalogueBook from "../../CatalogueBook";
 import CatalogueDownload from "../../CatalogueDownload";
 
 const lineUrl = "https://lin.ee/t03g62O";
+const catalogueUrl = "https://catalogue.taanhome.com/TAANsofa2026.pdf?v=20261111";
 
 export const metadata: Metadata = {
   title: "Sofa Collection | TAAN HOME",
@@ -36,11 +37,8 @@ export default function SofaCollectionPage() {
         title="Sofa"
         caption="Kyr Sofa"
         src="/images/kyr-showroom-20261112.jpg" alt="Kyr Sofa photographed at the TAAN HOME showroom"
-        catalogueId="sofa-catalogue"
+        pdfUrl={catalogueUrl}
         pageCount={53}
-        apiUrl="/api/catalogue/sofa?v=20261111"
-        fileName="TAAN-Sofa-Catalogue.pdf"
-        fileSizeLabel="72.77 MB"
       />
 
       <section className="dining-manifesto" id="collection">
@@ -110,7 +108,7 @@ export default function SofaCollectionPage() {
             fileSizeBytes={72768862}
             fileSizeLabel="72.77 MB"
             pageCount={53}
-            viewUrl="https://catalogue.taanhome.com/TAANsofa2026.pdf?v=20261111"
+            viewUrl={catalogueUrl}
           />
           <a className="button button-dark" href={lineUrl} target="_blank" rel="noreferrer">Contact TAAN HOME <Arrow /></a>
         </div>
